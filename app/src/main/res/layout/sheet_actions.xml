@@ -48,5 +48,6 @@
         android:textAppearance="@style/TextAppearance.Maduka.Body"
         android:textColor="@color/md_neutral_400"
         android:clickable="true"
-        android:focusable="true" />
+        android:focusable="true"
+        android:stateListAnimator="@animator/maduka_press" />
 </LinearLayout>

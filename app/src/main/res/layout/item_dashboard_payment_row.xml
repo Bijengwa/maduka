@@ -4,6 +4,7 @@
     android:layout_height="wrap_content"
     android:orientation="vertical"
     android:background="?attr/selectableItemBackground"
+    android:stateListAnimator="@animator/maduka_press"
     android:paddingStart="2dp"
     android:paddingEnd="2dp">
 

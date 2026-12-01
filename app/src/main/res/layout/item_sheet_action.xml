@@ -6,6 +6,7 @@
     android:background="@drawable/bg_action_row"
     android:clickable="true"
     android:focusable="true"
+    android:stateListAnimator="@animator/maduka_press"
     android:gravity="center_vertical"
     android:orientation="horizontal"
     android:padding="@dimen/space_4">

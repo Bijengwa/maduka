@@ -21,6 +21,7 @@ import com.maduka.rentmanager.data.TenantRepository;
 import com.maduka.rentmanager.data.model.PaymentRecord;
 import com.maduka.rentmanager.data.model.Shop;
 import com.maduka.rentmanager.data.model.Tenant;
+import com.maduka.rentmanager.ui.common.Motion;
 import com.maduka.rentmanager.ui.common.NotifAdapter;
 import com.maduka.rentmanager.ui.common.NotifItem;
 import com.maduka.rentmanager.util.DateCalculator;
@@ -180,9 +181,7 @@ public class TenantNotificationsFragment extends Fragment {
     }
 
     private void style(TextView chip, boolean selected) {
-        chip.setBackgroundResource(selected ? R.drawable.shape_pill_selected : R.drawable.shape_pill_unselected);
-        chip.setTextColor(androidx.core.content.ContextCompat.getColor(requireContext(),
-                selected ? R.color.md_accent_300 : R.color.md_neutral_500));
+        Motion.styleChip(chip, selected);
     }
 
     private void render() {

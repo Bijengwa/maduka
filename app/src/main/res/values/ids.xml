@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item name="tag_button_label" type="id" />
+    <item name="tag_chip_selected" type="id" />
+    <item name="tag_pill_label" type="id" />
+    <item name="tag_motion_gen" type="id" />
+</resources>

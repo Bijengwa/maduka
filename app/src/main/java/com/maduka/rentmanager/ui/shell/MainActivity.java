@@ -41,6 +41,7 @@ public class MainActivity extends AppCompatActivity {
     private BottomNavigationView bottomNav;
     private TextView tvTopBarTitle;
     private int selectedNavId;
+    private boolean animatedTabs;
 
     @Override
     protected void attachBaseContext(Context newBase) {
@@ -163,8 +164,11 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void showFragment(Fragment fragment) {
-        getSupportFragmentManager().beginTransaction()
-                .replace(R.id.fragmentContainer, fragment)
-                .commit();
+        androidx.fragment.app.FragmentTransaction tx = getSupportFragmentManager().beginTransaction();
+        if (animatedTabs) {
+            tx.setCustomAnimations(R.anim.nav_enter, R.anim.nav_exit);
+        }
+        animatedTabs = true;
+        tx.replace(R.id.fragmentContainer, fragment).commit();
     }
 }

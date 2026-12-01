@@ -6,6 +6,7 @@ import android.text.Editable;
 import android.text.TextWatcher;
 import android.view.LayoutInflater;
 import android.view.View;
+import android.widget.Button;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AlertDialog;
@@ -17,6 +18,7 @@ import com.maduka.rentmanager.data.FirebaseManager;
 import com.maduka.rentmanager.data.PaymentRepository;
 import com.maduka.rentmanager.data.model.Tenant;
 import com.maduka.rentmanager.ui.common.MadukaToast;
+import com.maduka.rentmanager.ui.common.SubmitFeedback;
 import com.maduka.rentmanager.util.DateCalculator;
 
 import java.util.Calendar;
@@ -78,20 +80,23 @@ public final class PastPaymentDialog {
                 .setPositiveButton(R.string.action_save, null)
                 .create();
         // Validate before closing: override the positive button so bad input keeps the dialog open.
-        dialog.setOnShowListener(d -> dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
+        dialog.setOnShowListener(d -> {
+            Button save = dialog.getButton(AlertDialog.BUTTON_POSITIVE);
+            save.setOnClickListener(v -> {
             long amount = parse(etAmount);
             String phone = etPhone.getText() != null ? etPhone.getText().toString().trim() : "";
             int months = months(amount, rent);
             if (months <= 0) {
-                MadukaToast.show(activity, activity.getString(R.string.past_payment_error_amount), MadukaToast.Kind.BAD);
+                SubmitFeedback.invalid(activity, view, activity.getString(R.string.past_payment_error_amount));
                 return;
             }
             if (phone.isEmpty()) {
-                MadukaToast.show(activity, activity.getString(R.string.payments_error_phone_required), MadukaToast.Kind.BAD);
+                SubmitFeedback.invalid(activity, view, activity.getString(R.string.payments_error_phone_required));
                 return;
             }
             long due = DateCalculator.addMonths(paymentDate[0], months);
-            dialog.dismiss();
+            SubmitFeedback.setBusy(save, true);
+            dialog.getButton(AlertDialog.BUTTON_NEGATIVE).setEnabled(false);
             repository.recordPastPayment(tenant, amount, months, paymentDate[0], phone, due,
                     new AuthRepository().currentUid(), new FirebaseManager.Callback<Void>() {
                         @Override
@@ -99,15 +104,18 @@ public final class PastPaymentDialog {
                             if (activity.isFinishing()) return;
                             MadukaToast.show(activity, activity.getString(R.string.past_payment_success_format,
                                     tenant.getName(), DateCalculator.formatDdMmYyyy(due)), MadukaToast.Kind.OK);
+                            dialog.dismiss();
                         }
 
                         @Override
                         public void onError(String message) {
                             if (activity.isFinishing()) return;
-                            MadukaToast.show(activity, message, MadukaToast.Kind.BAD);
+                            dialog.getButton(AlertDialog.BUTTON_NEGATIVE).setEnabled(true);
+                            SubmitFeedback.fail(activity, save, view, message);
                         }
                     });
-        }));
+            });
+        });
         dialog.show();
     }
 

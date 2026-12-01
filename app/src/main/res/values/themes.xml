@@ -22,6 +22,8 @@
         <item name="bottomNavigationStyle">@style/Widget.Maduka.BottomNav</item>
         <item name="checkboxStyle">@style/Widget.Maduka.CheckBox</item>
         <item name="android:buttonStyle">@style/Widget.Maduka.Button</item>
+        <item name="android:imageButtonStyle">@style/Widget.Maduka.ImageButton</item>
+        <item name="android:windowAnimationStyle">@style/Maduka.ActivityAnim</item>
         <item name="colorControlActivated">@color/md_accent</item>
         <item name="colorControlNormal">@color/md_neutral_500</item>
     </style>
@@ -59,6 +61,19 @@
         <item name="android:textColorPrimary">@color/md_text</item>
         <item name="android:textColorSecondary">@color/md_neutral_400</item>
         <item name="android:fontFamily">@font/inter</item>
+        <item name="android:windowAnimationStyle">@style/Maduka.DialogAnim</item>
+    </style>
+
+    <style name="Maduka.ActivityAnim" parent="@android:style/Animation.Activity">
+        <item name="android:activityOpenEnterAnimation">@anim/activity_enter</item>
+        <item name="android:activityOpenExitAnimation">@anim/activity_exit</item>
+        <item name="android:activityCloseEnterAnimation">@anim/activity_enter</item>
+        <item name="android:activityCloseExitAnimation">@anim/activity_exit</item>
+    </style>
+
+    <style name="Maduka.DialogAnim" parent="@android:style/Animation.Dialog">
+        <item name="android:windowEnterAnimation">@anim/dialog_enter</item>
+        <item name="android:windowExitAnimation">@anim/dialog_exit</item>
     </style>
 
     <!-- Type scale: sizes/weights from the design-tokens decision. Each style
@@ -128,6 +143,7 @@
         <item name="android:textColor">@color/md_neutral_400</item>
         <item name="android:clickable">true</item>
         <item name="android:focusable">true</item>
+        <item name="android:stateListAnimator">@animator/maduka_press</item>
     </style>
 
     <style name="MadukaLangChip" parent="Widget.AppCompat.Button.Borderless">
@@ -140,6 +156,7 @@
         <item name="android:textColor">@color/md_neutral_300</item>
         <item name="android:textSize">11sp</item>
         <item name="android:fontFamily">@font/inter_medium</item>
+        <item name="android:stateListAnimator">@animator/maduka_press</item>
     </style>
 
     <style name="Widget.Maduka.TextInput" parent="Widget.MaterialComponents.TextInputLayout.OutlinedBox">
@@ -170,9 +187,14 @@
         <item name="android:textSize">15sp</item>
         <item name="android:fontFamily">@font/inter_medium</item>
         <item name="android:minHeight">@dimen/control_min</item>
-        <item name="android:stateListAnimator">@null</item>
+        <item name="android:stateListAnimator">@animator/maduka_press</item>
         <item name="android:paddingStart">16dp</item>
         <item name="android:paddingEnd">16dp</item>
+    </style>
+
+    <style name="Widget.Maduka.ImageButton" parent="Widget.AppCompat.ImageButton">
+        <item name="android:stateListAnimator">@animator/maduka_press</item>
+        <item name="android:background">?attr/selectableItemBackgroundBorderless</item>
     </style>
 
     <style name="Widget.Maduka.CheckBox" parent="Widget.AppCompat.CompoundButton.CheckBox">

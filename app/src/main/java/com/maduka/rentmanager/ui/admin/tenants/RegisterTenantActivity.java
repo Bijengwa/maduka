@@ -14,6 +14,7 @@ import android.widget.ImageButton;
 import android.widget.Spinner;
 import android.widget.TextView;
 import com.maduka.rentmanager.ui.common.MadukaToast;
+import com.maduka.rentmanager.ui.common.SubmitFeedback;
 
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -69,6 +70,7 @@ public class RegisterTenantActivity extends AppCompatActivity {
     private TextView tvComputedAmount;
     private TextView tvNoVacantShops;
     private Button btnRegister;
+    private boolean submitting;
     private CheckBox cbNotPaidYet, cbPresent;
     private View tilAmountPaid, tilNextDate, tvNextDateLabel;
     private TextInputEditText etAmountPaid, etNextDate;
@@ -276,18 +278,19 @@ public class RegisterTenantActivity extends AppCompatActivity {
     }
 
     private void setFormEnabled(boolean enabled) {
-        etName.setEnabled(enabled);
-        etPhone.setEnabled(enabled);
-        etPassword.setEnabled(enabled);
-        spinnerShop.setEnabled(enabled);
-        etMonthsPaid.setEnabled(enabled);
-        etPaymentDate.setEnabled(enabled);
-        etPaymentPhone.setEnabled(enabled);
-        cbNotPaidYet.setEnabled(enabled);
-        etAmountPaid.setEnabled(enabled);
-        etNextDate.setEnabled(enabled);
-        cbPresent.setEnabled(enabled);
-        btnRegister.setEnabled(enabled);
+        boolean on = enabled && !submitting;
+        etName.setEnabled(on);
+        etPhone.setEnabled(on);
+        etPassword.setEnabled(on);
+        spinnerShop.setEnabled(on);
+        etMonthsPaid.setEnabled(on);
+        etPaymentDate.setEnabled(on);
+        etPaymentPhone.setEnabled(on);
+        cbNotPaidYet.setEnabled(on);
+        etAmountPaid.setEnabled(on);
+        etNextDate.setEnabled(on);
+        cbPresent.setEnabled(on);
+        if (!submitting) btnRegister.setEnabled(on);
     }
 
     private void showDatePicker() {
@@ -340,16 +343,16 @@ public class RegisterTenantActivity extends AppCompatActivity {
         String password = textOf(etPassword);
 
         if (name.isEmpty() || phoneDigits.isEmpty() || password.isEmpty()) {
-            MadukaToast.show(this, getString(R.string.users_error_required), MadukaToast.Kind.BAD);
+            SubmitFeedback.invalid(this, btnRegister, getString(R.string.users_error_required));
             return;
         }
         if (!phoneDigits.matches("[1-9][0-9]{8}")) {
-            MadukaToast.show(this, getString(R.string.phone_error_invalid), MadukaToast.Kind.BAD);
+            SubmitFeedback.invalid(this, etPhone, getString(R.string.phone_error_invalid));
             return;
         }
         String phone = "255" + phoneDigits;
         if (password.length() < 6) {
-            MadukaToast.show(this, getString(R.string.change_password_error_length), MadukaToast.Kind.BAD);
+            SubmitFeedback.invalid(this, etPassword, getString(R.string.change_password_error_length));
             return;
         }
 
@@ -363,13 +366,15 @@ public class RegisterTenantActivity extends AppCompatActivity {
         FirebaseManager.Callback<Void> done = new FirebaseManager.Callback<Void>() {
             @Override
             public void onSuccess(Void result) {
-                finish();
+                SubmitFeedback.succeed(RegisterTenantActivity.this, btnRegister,
+                        getString(R.string.tenants_register_success), RegisterTenantActivity.this::finish);
             }
 
             @Override
             public void onError(String message) {
+                submitting = false;
+                SubmitFeedback.fail(RegisterTenantActivity.this, btnRegister, btnRegister, message);
                 setFormEnabled(true);
-                MadukaToast.show(RegisterTenantActivity.this, message, MadukaToast.Kind.BAD);
             }
         };
 
@@ -378,11 +383,11 @@ public class RegisterTenantActivity extends AppCompatActivity {
             long rent = selectedShop.getMonthlyRent();
             int months = (amount > 0 && rent > 0) ? Math.max(1, Math.round(amount / (float) rent)) : 0;
             if (amount > 0 && paymentPhone.isEmpty()) {
-                MadukaToast.show(this, getString(R.string.payments_error_phone_required), MadukaToast.Kind.BAD);
+                SubmitFeedback.invalid(this, etPaymentPhone, getString(R.string.payments_error_phone_required));
                 return;
             }
             PresenceStatus presence = cbPresent.isChecked() ? PresenceStatus.YUPO : PresenceStatus.HAYUPO;
-            setFormEnabled(false);
+            beginSubmit();
             tenantRepository.registerExistingTenant(name, phone, password, selectedShop, amount, months,
                     paymentDateMillis, paymentPhone, nextDateMillis, presence, recordedByUid, done);
             return;
@@ -390,16 +395,22 @@ public class RegisterTenantActivity extends AppCompatActivity {
 
         int months = parseMonths();
         if (months <= 0) {
-            MadukaToast.show(this, getString(R.string.tenants_error_invalid_months), MadukaToast.Kind.BAD);
+            SubmitFeedback.invalid(this, etMonthsPaid, getString(R.string.tenants_error_invalid_months));
             return;
         }
         if (paymentPhone.isEmpty()) {
-            MadukaToast.show(this, getString(R.string.payments_error_phone_required), MadukaToast.Kind.BAD);
+            SubmitFeedback.invalid(this, etPaymentPhone, getString(R.string.payments_error_phone_required));
             return;
         }
-        setFormEnabled(false);
+        beginSubmit();
         tenantRepository.registerTenant(name, phone, password, selectedShop, months, paymentDateMillis,
                 paymentPhone, recordedByUid, done);
+    }
+
+    private void beginSubmit() {
+        submitting = true;
+        setFormEnabled(false);
+        SubmitFeedback.setBusy(btnRegister, true);
     }
 
     private String textOf(TextInputEditText et) {

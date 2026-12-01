@@ -5,6 +5,8 @@
     android:orientation="horizontal"
     android:gravity="center_vertical"
     android:background="@drawable/bg_card"
+    android:foreground="?attr/selectableItemBackground"
+    android:stateListAnimator="@animator/maduka_press"
     android:padding="@dimen/space_4"
     android:layout_marginBottom="@dimen/space_2">
 
