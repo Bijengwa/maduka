@@ -215,8 +215,10 @@ public class TenantsFragment extends Fragment {
         String shopName = adapter.shopNameFor(tenant.getShopId());
         String dueText = DateCalculator.formatDueDateOrUnknown(tenant.getDueDate(),
                 getString(R.string.label_date_not_set));
-        new com.maduka.rentmanager.ui.common.ActionSheet(requireContext(), tenant.getName(),
-                getString(R.string.tenant_sheet_subtitle_format, shopName, dueText))
+        com.maduka.rentmanager.ui.common.PhoneActions.prepend(requireContext(),
+                new com.maduka.rentmanager.ui.common.ActionSheet(requireContext(), tenant.getName(),
+                getString(R.string.tenant_sheet_subtitle_format, shopName, dueText)),
+                tenant.getPhone())
                 .add(R.drawable.ic_schedule, R.string.tenants_set_due_date_action, () -> pickDueDate(tenant))
                 .add(R.drawable.ic_payments, R.string.past_payment_action,
                         getString(R.string.past_payment_action_hint), () ->

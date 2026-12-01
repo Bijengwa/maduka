@@ -41,4 +41,11 @@
     <color name="md_status_bad_border">#7F3A3A</color>
 
     <color name="md_status_empty_fg">#9397AB</color>
+
+    <!-- Hairline accents from the design: warn/bad lines, verse band, nav ground. -->
+    <color name="md_warn_line">#FBBF24</color>
+    <color name="md_bad_line">#F87171</color>
+    <color name="md_verse_bg">#1E202D</color>
+    <color name="md_nav_bg">#1E202D</color>
+    <color name="md_field">#232532</color>
 </resources>

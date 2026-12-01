@@ -15,12 +15,6 @@
         android:paddingTop="@dimen/space_6">
 
         <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/nav_tenants"
-            android:textAppearance="@style/TextAppearance.Maduka.H1" />
-
-        <TextView
             android:id="@+id/tvSubtitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -50,8 +44,8 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center"
+            style="@style/MadukaEmptyState"
             android:text="@string/tenants_empty"
-            android:textAppearance="@style/TextAppearance.Maduka.Body"
             android:visibility="gone" />
 
         <Button

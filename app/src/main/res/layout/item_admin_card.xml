@@ -8,7 +8,7 @@
 
     <View
         android:id="@+id/accentBar"
-        android:layout_width="4dp"
+        android:layout_width="2dp"
         android:layout_height="match_parent"
         android:background="@color/md_status_good_border" />
 
@@ -17,7 +17,7 @@
         android:layout_height="wrap_content"
         android:layout_weight="1"
         android:orientation="vertical"
-        android:padding="@dimen/space_6">
+        android:padding="12dp">
 
         <LinearLayout
             android:layout_width="match_parent"

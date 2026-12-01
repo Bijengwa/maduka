@@ -8,7 +8,7 @@
     android:paddingBottom="@dimen/space_2">
 
     <TextView
-        android:layout_width="56dp"
+        android:layout_width="52dp"
         android:layout_height="wrap_content"
         android:text="@string/dashboard_header_date"
         android:textAppearance="@style/TextAppearance.Maduka.Caption"

@@ -23,26 +23,22 @@
 
             <Button
                 android:id="@+id/btnLanguage"
-                style="@style/Widget.AppCompat.Button.Borderless"
+                style="@style/MadukaLangChip"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:minWidth="0dp"
-                android:minHeight="0dp"
-                android:textAllCaps="false"
-                android:textColor="@color/md_text"
-                android:textSize="14sp"
                 android:text="EN" />
         </LinearLayout>
 
         <!-- Header: brand badge + title + subtitle -->
         <FrameLayout
-            android:layout_width="64dp"
-            android:layout_height="64dp"
+            android:layout_width="54dp"
+            android:layout_height="54dp"
+            android:layout_marginTop="@dimen/space_4"
             android:background="@drawable/bg_login_badge">
 
             <ImageView
-                android:layout_width="32dp"
-                android:layout_height="32dp"
+                android:layout_width="28dp"
+                android:layout_height="28dp"
                 android:layout_gravity="center"
                 android:src="@drawable/ic_maduka_mark"
                 android:contentDescription="@string/login_title" />
@@ -53,20 +49,20 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/space_4"
             android:text="@string/login_title"
-            android:textAppearance="@style/TextAppearance.Maduka.H2" />
+            android:textAppearance="@style/TextAppearance.Maduka.H1" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/space_1"
             android:text="@string/login_subtitle"
-            android:textSize="14sp"
-            android:textColor="@color/md_neutral_400" />
+            android:textSize="13sp"
+            android:textColor="@color/md_neutral_600" />
 
         <!-- Identifier + password fields -->
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/tilIdentifier"
-            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            style="@style/Widget.Maduka.TextInput"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/space_8"
@@ -82,7 +78,7 @@
 
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/tilPassword"
-            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            style="@style/Widget.Maduka.TextInput"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/space_3"
@@ -129,14 +125,15 @@
             android:textSize="13sp"
             android:textColor="@color/md_neutral_400" />
 
-        <!-- KJV verse block: always shown, rotates by sign-in count -->
         <LinearLayout
             android:id="@+id/verseContainer"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/space_6"
+            android:layout_marginTop="24dp"
+            android:paddingTop="18dp"
             android:orientation="vertical"
-            android:gravity="center_horizontal">
+            android:gravity="center_horizontal"
+            android:background="@drawable/bg_login_verse_rule">
 
             <TextView
                 android:id="@+id/tvVerseText"
@@ -144,16 +141,18 @@
                 android:layout_height="wrap_content"
                 android:gravity="center_horizontal"
                 android:textStyle="italic"
-                android:textSize="13sp"
-                android:textColor="@color/md_neutral_300" />
+                android:lineSpacingExtra="3dp"
+                android:textSize="12sp"
+                android:textColor="@color/md_neutral_500" />
 
             <TextView
                 android:id="@+id/tvVerseReference"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/space_1"
+                android:layout_marginTop="5dp"
+                android:letterSpacing="0.04"
                 android:textSize="11sp"
-                android:textColor="@color/md_neutral_500" />
+                android:textColor="@color/md_neutral_600" />
         </LinearLayout>
 
     </LinearLayout>

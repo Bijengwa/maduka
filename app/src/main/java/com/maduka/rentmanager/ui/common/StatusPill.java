@@ -21,7 +21,7 @@ public final class StatusPill {
         Context context = view.getContext();
         GradientDrawable bg = new GradientDrawable();
         bg.setShape(GradientDrawable.RECTANGLE);
-        bg.setCornerRadius(context.getResources().getDimension(R.dimen.radius_full));
+        bg.setCornerRadius(context.getResources().getDimension(R.dimen.radius_chip));
         bg.setColor(ContextCompat.getColor(context, StatusPresentation.bgColorRes(tone)));
         int strokeWidth = Math.round(context.getResources().getDisplayMetrics().density);
         bg.setStroke(strokeWidth, ContextCompat.getColor(context, StatusPresentation.borderColorRes(tone)));

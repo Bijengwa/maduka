@@ -149,7 +149,7 @@ public class ShopAdapter extends RecyclerView.Adapter<ShopAdapter.ViewHolder> {
 
             tvRentSuffix.setVisibility(View.VISIBLE);
             tvRent.setText(String.format(Locale.US, "TSh %,d", tenant.getMonthlyRent()));
-            String phone = tenant.getPhone() != null ? tenant.getPhone() : "";
+            String phone = com.maduka.rentmanager.util.PhoneFormat.display(tenant.getPhone());
             String tenantName = tenant.getName() != null ? tenant.getName() : "";
             tvTenantLine.setText(phone.isEmpty() ? tenantName : tenantName + "  ·  " + phone);
 

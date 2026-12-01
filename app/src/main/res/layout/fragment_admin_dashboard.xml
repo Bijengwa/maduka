@@ -43,8 +43,9 @@
                 android:background="@drawable/bg_button_primary"
                 android:orientation="horizontal"
                 android:gravity="center"
-                android:paddingTop="@dimen/space_4"
-                android:paddingBottom="@dimen/space_4"
+                android:minHeight="@dimen/control_min"
+                android:paddingTop="12dp"
+                android:paddingBottom="12dp"
                 android:visibility="gone">
 
                 <ImageView
@@ -68,24 +69,32 @@
                 android:id="@+id/verseCard"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/space_6"
+                android:layout_marginTop="@dimen/space_4"
                 android:orientation="vertical"
-                android:background="@drawable/bg_card"
-                android:padding="@dimen/space_4">
+                android:background="@drawable/bg_verse"
+                android:paddingStart="14dp"
+                android:paddingEnd="12dp"
+                android:paddingTop="10dp"
+                android:paddingBottom="10dp">
 
                 <TextView
                     android:id="@+id/tvVerseText"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:textStyle="italic"
-                    android:textAppearance="@style/TextAppearance.Maduka.Small" />
+                    android:textSize="12sp"
+                    android:lineSpacingExtra="2dp"
+                    android:textColor="@color/md_neutral_500" />
 
                 <TextView
                     android:id="@+id/tvVerseReference"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:textAppearance="@style/TextAppearance.Maduka.Caption" />
+                    android:layout_marginTop="4dp"
+                    android:letterSpacing="0.04"
+                    android:textAllCaps="false"
+                    android:textSize="11sp"
+                    android:textColor="@color/md_neutral_600" />
             </LinearLayout>
 
             <LinearLayout
@@ -95,17 +104,17 @@
                 android:layout_marginTop="@dimen/space_6"
                 android:orientation="horizontal"
                 android:gravity="center_vertical"
-                android:background="@drawable/bg_card"
+                android:background="@drawable/bg_countdown"
                 android:foreground="?attr/selectableItemBackground"
                 android:clickable="true"
                 android:focusable="true"
-                android:padding="@dimen/space_4">
+                android:padding="12dp">
 
                 <ImageView
                     android:layout_width="22dp"
                     android:layout_height="22dp"
                     android:src="@drawable/ic_ph_timer"
-                    android:tint="@color/md_neutral_400"
+                    android:tint="@color/md_accent_300"
                     android:contentDescription="@null" />
 
                 <LinearLayout
@@ -135,6 +144,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="@dimen/space_2"
                     android:textAppearance="@style/TextAppearance.Maduka.H3"
+                    android:textColor="@color/md_accent_300"
                     android:visibility="gone" />
             </LinearLayout>
 
@@ -237,8 +247,8 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/space_8"
         android:gravity="center"
+        style="@style/MadukaEmptyState"
         android:text="@string/reports_no_payments"
-        android:textAppearance="@style/TextAppearance.Maduka.Small"
         android:visibility="gone"
         app:layout_behavior="@string/appbar_scrolling_view_behavior" />
 

@@ -124,7 +124,7 @@ public class TenantAdapter extends RecyclerView.Adapter<TenantAdapter.ViewHolder
                   OnPresenceDecisionListener presenceListener) {
             tvName.setText(tenant.getName());
 
-            String phone = tenant.getPhone() != null ? tenant.getPhone() : "";
+            String phone = com.maduka.rentmanager.util.PhoneFormat.display(tenant.getPhone());
             String shopName = shopNamesById.get(tenant.getShopId());
             if (shopName == null) shopName = tenant.getShopId();
 

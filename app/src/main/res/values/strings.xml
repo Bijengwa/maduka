@@ -328,4 +328,8 @@ Rent runs out: %2$s</string>
     <string name="status_leaving">Ataondoka</string>
     <string name="dashboard_next_due_more_format">+%1$d more due</string>
     <string name="dashboard_no_payment_yet">no payment recorded</string>
+    <string name="tenant_action_call">Call</string>
+    <string name="tenant_action_sms">Text message</string>
+    <string name="tenant_action_whatsapp">WhatsApp</string>
+    <string name="tenant_phone_missing">No phone number on file</string>
 </resources>
