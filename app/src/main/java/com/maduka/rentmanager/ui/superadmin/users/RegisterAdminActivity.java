@@ -5,7 +5,7 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
 import android.widget.ImageButton;
-import com.maduka.rentmanager.ui.common.MadukaToast;
+import com.maduka.rentmanager.ui.common.SubmitFeedback;
 
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -69,31 +69,30 @@ public class RegisterAdminActivity extends AppCompatActivity {
             String password = textOf(etPassword);
 
             if (name.isEmpty() || phoneDigits.isEmpty() || password.isEmpty()) {
-                MadukaToast.show(this, getString(R.string.users_error_required), MadukaToast.Kind.BAD);
+                SubmitFeedback.invalid(this, btnRegister, getString(R.string.users_error_required));
                 return;
             }
             if (!phoneDigits.matches("[1-9][0-9]{8}")) {
-                MadukaToast.show(this, getString(R.string.phone_error_invalid), MadukaToast.Kind.BAD);
+                SubmitFeedback.invalid(this, etPhone, getString(R.string.phone_error_invalid));
                 return;
             }
             String phone = "255" + phoneDigits;
             if (password.length() < 6) {
-                MadukaToast.show(this, getString(R.string.change_password_error_length), MadukaToast.Kind.BAD);
+                SubmitFeedback.invalid(this, etPassword, getString(R.string.change_password_error_length));
                 return;
             }
 
-            btnRegister.setEnabled(false);
+            SubmitFeedback.setBusy(btnRegister, true);
             userRepository.registerAdmin(name, phone, password, new FirebaseManager.Callback<Void>() {
                 @Override
                 public void onSuccess(Void result) {
-                    MadukaToast.show(RegisterAdminActivity.this, getString(R.string.users_register_success), MadukaToast.Kind.OK);
-                    finish();
+                    SubmitFeedback.succeed(RegisterAdminActivity.this, btnRegister,
+                            getString(R.string.users_register_success), RegisterAdminActivity.this::finish);
                 }
 
                 @Override
                 public void onError(String message) {
-                    btnRegister.setEnabled(true);
-                    MadukaToast.show(RegisterAdminActivity.this, message, MadukaToast.Kind.BAD);
+                    SubmitFeedback.fail(RegisterAdminActivity.this, btnRegister, btnRegister, message);
                 }
             });
         });

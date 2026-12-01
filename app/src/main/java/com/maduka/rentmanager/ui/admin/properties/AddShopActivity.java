@@ -15,6 +15,8 @@ import com.maduka.rentmanager.data.FirebaseManager;
 import com.maduka.rentmanager.data.ShopRepository;
 import com.maduka.rentmanager.data.model.Shop;
 import com.maduka.rentmanager.data.model.UserRole;
+import com.maduka.rentmanager.ui.common.Motion;
+import com.maduka.rentmanager.ui.common.SubmitFeedback;
 import com.maduka.rentmanager.util.EdgeToEdge;
 import com.maduka.rentmanager.util.LocaleHelper;
 import com.maduka.rentmanager.util.Prefs;
@@ -97,33 +99,37 @@ public class AddShopActivity extends AppCompatActivity {
             tilRent.setError(getString(R.string.properties_error_invalid_rent));
             valid = false;
         }
-        if (!valid) return;
+        if (!valid) {
+            Motion.shake(name.isEmpty() ? tilName : tilRent);
+            return;
+        }
 
         String finalName = name;
         long finalRent = rent;
 
-        btnAdd.setEnabled(false);
+        SubmitFeedback.setBusy(btnAdd, true);
         shopRepository.observeShopsOnce(new ShopRepository.ShopsListener() {
             @Override
             public void onShops(List<Shop> shops) {
                 shopRepository.addShop(finalName, finalRent, shops, new FirebaseManager.Callback<Void>() {
                     @Override
                     public void onSuccess(Void result) {
-                        finish();
+                        SubmitFeedback.succeed(AddShopActivity.this, btnAdd,
+                                getString(R.string.properties_add_success), AddShopActivity.this::finish);
                     }
 
                     @Override
                     public void onError(String message) {
-                        btnAdd.setEnabled(true);
                         tilName.setError(message);
+                        SubmitFeedback.fail(AddShopActivity.this, btnAdd, tilName, message);
                     }
                 });
             }
 
             @Override
             public void onError(String message) {
-                btnAdd.setEnabled(true);
                 tilName.setError(message);
+                SubmitFeedback.fail(AddShopActivity.this, btnAdd, tilName, message);
             }
         });
     }

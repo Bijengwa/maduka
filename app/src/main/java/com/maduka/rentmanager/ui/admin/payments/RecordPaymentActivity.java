@@ -13,6 +13,7 @@ import android.widget.ImageButton;
 import android.widget.Spinner;
 import android.widget.TextView;
 import com.maduka.rentmanager.ui.common.MadukaToast;
+import com.maduka.rentmanager.ui.common.SubmitFeedback;
 
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -67,6 +68,7 @@ public class RecordPaymentActivity extends AppCompatActivity {
     private TextInputEditText etNotes;
     private TextView tvNoActiveTenants;
     private Button btnSavePayment;
+    private boolean submitting;
     private long paymentDateMillis;
     private boolean amountManuallyEdited;
 
@@ -196,15 +198,16 @@ public class RecordPaymentActivity extends AppCompatActivity {
     }
 
     private void setFormEnabled(boolean enabled) {
-        spinnerTenant.setEnabled(enabled);
-        spinnerMethod.setEnabled(enabled);
-        etMonthsPaid.setEnabled(enabled);
-        etPaymentDate.setEnabled(enabled);
-        etAmount.setEnabled(enabled);
-        etPaymentPhone.setEnabled(enabled);
-        etReceipt.setEnabled(enabled);
-        etNotes.setEnabled(enabled);
-        btnSavePayment.setEnabled(enabled);
+        boolean on = enabled && !submitting;
+        spinnerTenant.setEnabled(on);
+        spinnerMethod.setEnabled(on);
+        etMonthsPaid.setEnabled(on);
+        etPaymentDate.setEnabled(on);
+        etAmount.setEnabled(on);
+        etPaymentPhone.setEnabled(on);
+        etReceipt.setEnabled(on);
+        etNotes.setEnabled(on);
+        if (!submitting) btnSavePayment.setEnabled(on);
     }
 
     private void showDatePicker() {
@@ -269,17 +272,17 @@ public class RecordPaymentActivity extends AppCompatActivity {
 
         int months = parseMonths();
         if (months <= 0) {
-            MadukaToast.show(this, getString(R.string.tenants_error_invalid_months), MadukaToast.Kind.BAD);
+            SubmitFeedback.invalid(this, etMonthsPaid, getString(R.string.tenants_error_invalid_months));
             return;
         }
         long amount = parseAmount();
         if (amount <= 0) {
-            MadukaToast.show(this, getString(R.string.payments_error_invalid_amount), MadukaToast.Kind.BAD);
+            SubmitFeedback.invalid(this, etAmount, getString(R.string.payments_error_invalid_amount));
             return;
         }
         String paymentPhone = textOf(etPaymentPhone);
         if (paymentPhone.isEmpty()) {
-            MadukaToast.show(this, getString(R.string.payments_error_phone_required), MadukaToast.Kind.BAD);
+            SubmitFeedback.invalid(this, etPaymentPhone, getString(R.string.payments_error_phone_required));
             return;
         }
 
@@ -288,21 +291,24 @@ public class RecordPaymentActivity extends AppCompatActivity {
         String notes = textOf(etNotes);
         String recordedByUid = new AuthRepository().currentUid();
 
+        submitting = true;
         setFormEnabled(false);
+        SubmitFeedback.setBusy(btnSavePayment, true);
         userRepository.observeCurrentUserName(UserRole.SUPER_ADMIN, recordedByUid, recordedByName ->
                 paymentRepository.recordPayment(tenant, months, paymentDateMillis, amount, methodCode,
                         receipt, notes, paymentPhone, recordedByUid, recordedByName,
                         new FirebaseManager.Callback<Void>() {
                             @Override
                             public void onSuccess(Void result) {
-                                MadukaToast.show(RecordPaymentActivity.this, getString(R.string.payments_success), MadukaToast.Kind.OK);
-                                finish();
+                                SubmitFeedback.succeed(RecordPaymentActivity.this, btnSavePayment,
+                                        getString(R.string.payments_success), RecordPaymentActivity.this::finish);
                             }
 
                             @Override
                             public void onError(String message) {
+                                submitting = false;
+                                SubmitFeedback.fail(RecordPaymentActivity.this, btnSavePayment, btnSavePayment, message);
                                 setFormEnabled(true);
-                                MadukaToast.show(RecordPaymentActivity.this, message, MadukaToast.Kind.BAD);
                             }
                         }));
     }

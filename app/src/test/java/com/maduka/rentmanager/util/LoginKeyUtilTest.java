@@ -20,4 +20,21 @@ public class LoginKeyUtilTest {
     public void sanitize_lowercasesUsernames() {
         assertEquals("elias", LoginKeyUtil.sanitize("Elias"));
     }
+
+    @Test
+    public void authEmailFor_usesHiddenDomain() {
+        assertEquals("255795259567@maduka.app", LoginKeyUtil.authEmailFor("255795259567"));
+    }
+
+    @Test
+    public void isDeliverableEmail_rejectsHiddenMailbox() {
+        assertFalse(LoginKeyUtil.isDeliverableEmail("255795259567@maduka.app"));
+        assertFalse(LoginKeyUtil.isDeliverableEmail("not-an-email"));
+        assertTrue(LoginKeyUtil.isDeliverableEmail("datiusdanieldamian@gmail.com"));
+    }
+
+    @Test
+    public void maskEmail_keepsDomainVisible() {
+        assertEquals("d•••n@gmail.com", LoginKeyUtil.maskEmail("datiusdanieldamian@gmail.com"));
+    }
 }

@@ -116,6 +116,7 @@ public final class ActionSheet {
     }
 
     public void show() {
+        dialog.setOnShowListener(d -> Motion.staggerIn(actions));
         dialog.show();
     }
 }

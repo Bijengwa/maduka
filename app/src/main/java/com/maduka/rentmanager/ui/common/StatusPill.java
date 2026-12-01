@@ -17,7 +17,15 @@ public final class StatusPill {
     private StatusPill() {}
 
     public static void apply(TextView view, StatusPresentation.Tone tone, String label) {
+        String key = tone.name() + "|" + label;
+        Object previous = view.getTag(R.id.tag_pill_label);
+        view.setTag(R.id.tag_pill_label, key);
         view.setText(label);
+        if (previous != null && !previous.equals(key)) {
+            view.animate().cancel();
+            view.setAlpha(0.4f);
+            view.animate().alpha(1f).setDuration(160).start();
+        }
         Context context = view.getContext();
         GradientDrawable bg = new GradientDrawable();
         bg.setShape(GradientDrawable.RECTANGLE);

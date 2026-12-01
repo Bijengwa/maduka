@@ -9,7 +9,6 @@ import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -28,6 +27,7 @@ import com.maduka.rentmanager.data.model.Shop;
 import com.maduka.rentmanager.data.model.Tenant;
 import com.maduka.rentmanager.data.model.UserRole;
 import com.maduka.rentmanager.ui.admin.payments.RecordPaymentActivity;
+import com.maduka.rentmanager.ui.common.Motion;
 import com.maduka.rentmanager.util.DateCalculator;
 import com.maduka.rentmanager.util.MoneyFormatter;
 import com.maduka.rentmanager.util.Prefs;
@@ -257,8 +257,7 @@ public class AdminDashboardFragment extends Fragment {
     }
 
     private void style(TextView chip, boolean selected) {
-        chip.setBackgroundResource(selected ? R.drawable.shape_pill_selected : R.drawable.shape_pill_unselected);
-        chip.setTextColor(ContextCompat.getColor(requireContext(), selected ? R.color.md_accent_300 : R.color.md_neutral_500));
+        Motion.styleChip(chip, selected);
     }
 
     private String shopNameFor(String shopId) {

@@ -10,6 +10,7 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.DialogFragment;
 import com.google.android.material.textfield.TextInputEditText;
 import com.maduka.rentmanager.R;
+import com.maduka.rentmanager.data.AuthErrorCodes;
 import com.maduka.rentmanager.data.AuthRepository;
 import com.maduka.rentmanager.data.FirebaseManager;
 
@@ -26,28 +27,37 @@ public class ChangePasswordDialog extends DialogFragment {
         Button btnSavePassword = view.findViewById(R.id.btnSavePassword);
 
         btnSavePassword.setOnClickListener(v -> {
+            String currentPassword = etCurrentPassword.getText() != null ? etCurrentPassword.getText().toString() : "";
             String newPassword = etNewPassword.getText() != null ? etNewPassword.getText().toString() : "";
             String confirmPassword = etConfirmPassword.getText() != null ? etConfirmPassword.getText().toString() : "";
 
+            if (currentPassword.isEmpty()) {
+                SubmitFeedback.invalid(requireActivity(), view, getString(R.string.change_password_error_current));
+                return;
+            }
             if (newPassword.length() < 6) {
-                MadukaToast.show(requireActivity(), getString(R.string.change_password_error_length), MadukaToast.Kind.BAD);
+                SubmitFeedback.invalid(requireActivity(), view, getString(R.string.change_password_error_length));
                 return;
             }
             if (!newPassword.equals(confirmPassword)) {
-                MadukaToast.show(requireActivity(), getString(R.string.change_password_error_mismatch), MadukaToast.Kind.BAD);
+                SubmitFeedback.invalid(requireActivity(), view, getString(R.string.change_password_error_mismatch));
                 return;
             }
 
-            new AuthRepository().changePassword(newPassword, new FirebaseManager.Callback<Void>() {
+            SubmitFeedback.setBusy(btnSavePassword, true);
+            new AuthRepository().changePassword(currentPassword, newPassword, new FirebaseManager.Callback<Void>() {
                 @Override
                 public void onSuccess(Void result) {
+                    if (!isAdded()) return;
                     MadukaToast.show(requireActivity(), getString(R.string.change_password_success), MadukaToast.Kind.OK);
                     dismiss();
                 }
 
                 @Override
-                public void onError(String message) {
-                    MadukaToast.show(requireActivity(), message, MadukaToast.Kind.BAD);
+                public void onError(String code) {
+                    if (!isAdded()) return;
+                    SubmitFeedback.fail(requireActivity(), btnSavePassword, view,
+                            getString(AuthErrorCodes.messageRes(code)));
                 }
             });
         });
