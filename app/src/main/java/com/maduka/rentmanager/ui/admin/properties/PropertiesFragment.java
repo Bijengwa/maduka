@@ -250,8 +250,10 @@ public class PropertiesFragment extends Fragment {
     private void showOccupiedShopActions(String shopName, Tenant tenant) {
         String dueText = DateCalculator.formatDueDateOrUnknown(tenant.getDueDate(),
                 getString(R.string.label_date_not_set));
-        new com.maduka.rentmanager.ui.common.ActionSheet(requireContext(), shopName,
-                getString(R.string.tenant_sheet_subtitle_format, tenant.getName(), dueText))
+        com.maduka.rentmanager.ui.common.PhoneActions.prepend(requireContext(),
+                new com.maduka.rentmanager.ui.common.ActionSheet(requireContext(), shopName,
+                getString(R.string.tenant_sheet_subtitle_format, tenant.getName(), dueText)),
+                tenant.getPhone())
                 .add(R.drawable.ic_schedule, R.string.tenants_set_due_date_action, () ->
                         com.maduka.rentmanager.ui.admin.tenants.DueDatePicker.show(
                                 requireActivity(), tenantRepository, tenant))

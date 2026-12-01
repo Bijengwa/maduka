@@ -69,8 +69,7 @@ public class UserAdapter extends RecyclerView.Adapter<UserAdapter.ViewHolder> {
 
         void bind(AdminUser admin) {
             tvName.setText(admin.getName());
-            String phone = admin.getPhone() != null ? admin.getPhone() : "";
-            tvContact.setText(phone);
+            tvContact.setText(com.maduka.rentmanager.util.PhoneFormat.display(admin.getPhone()));
 
             PresenceStatus status = admin.getStatus() != null ? admin.getStatus() : PresenceStatus.YUPO;
             StatusPresentation.Tone tone = StatusPresentation.toneFor(status);
@@ -83,7 +82,7 @@ public class UserAdapter extends RecyclerView.Adapter<UserAdapter.ViewHolder> {
             Context context = view.getContext();
             GradientDrawable bg = new GradientDrawable();
             bg.setShape(GradientDrawable.RECTANGLE);
-            bg.setCornerRadius(context.getResources().getDimension(R.dimen.radius_full));
+            bg.setCornerRadius(context.getResources().getDimension(R.dimen.radius_chip));
             bg.setColor(ContextCompat.getColor(context, StatusPresentation.bgColorRes(tone)));
             int strokeWidth = Math.round(context.getResources().getDisplayMetrics().density);
             bg.setStroke(strokeWidth, ContextCompat.getColor(context, StatusPresentation.borderColorRes(tone)));

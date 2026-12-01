@@ -102,7 +102,16 @@ public class TenantDetailsFragment extends Fragment {
             public void onError(String message) { }
         });
 
-        rowPhone.set(getString(R.string.tenant_details_phone), tenant.getPhone() != null ? tenant.getPhone() : "—");
+        String phone = com.maduka.rentmanager.util.PhoneFormat.display(tenant.getPhone());
+        rowPhone.set(getString(R.string.tenant_details_phone), phone.isEmpty() ? "—" : phone);
+        if (!phone.isEmpty()) {
+            rowPhone.value.setTextColor(androidx.core.content.ContextCompat.getColor(requireContext(), R.color.md_accent_300));
+        }
+        View phoneRow = getView() != null ? getView().findViewById(R.id.rowPhone) : null;
+        if (phoneRow != null && !phone.isEmpty()) {
+            phoneRow.setOnClickListener(v ->
+                    com.maduka.rentmanager.ui.common.PhoneActions.show(requireContext(), tenant.getPhone()));
+        }
         rowRent.set(getString(R.string.tenant_details_monthly_rent),
                 String.format(Locale.US, "TSh %,d", tenant.getMonthlyRent()));
         rowMoveIn.set(getString(R.string.tenant_details_move_in_date), DateCalculator.formatDdMmYyyy(tenant.getMoveInDate()));

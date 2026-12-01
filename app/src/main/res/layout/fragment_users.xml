@@ -20,8 +20,8 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="center"
+        style="@style/MadukaEmptyState"
         android:text="@string/users_empty"
-        android:textAppearance="@style/TextAppearance.Maduka.Body"
         android:visibility="gone" />
 
     <Button

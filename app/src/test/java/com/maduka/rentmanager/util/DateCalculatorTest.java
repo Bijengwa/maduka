@@ -86,8 +86,16 @@ public class DateCalculatorTest {
     }
 
     @Test
-    public void dueInThirtyOneDaysClassifiesAsActive() {
-        long due = DateCalculator.addDays(DateCalculator.startOfDay(NOW), 31);
+    public void dueOnTheSameDateNextMonthClassifiesAsNextDue() {
+        long today = DateCalculator.startOfDay(NOW);
+        long due = DateCalculator.addMonths(today, 1);
+        assertEquals(DateCalculator.DueBucket.NEXT_DUE, DateCalculator.classifyDueDate(due, NOW));
+    }
+
+    @Test
+    public void dueAfterNextCalendarMonthClassifiesAsActive() {
+        long today = DateCalculator.startOfDay(NOW);
+        long due = DateCalculator.addDays(DateCalculator.addMonths(today, 1), 1);
         assertEquals(DateCalculator.DueBucket.ACTIVE, DateCalculator.classifyDueDate(due, NOW));
     }
 

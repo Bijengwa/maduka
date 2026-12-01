@@ -9,7 +9,7 @@
 
     <View
         android:id="@+id/accentBar"
-        android:layout_width="4dp"
+        android:layout_width="2dp"
         android:layout_height="match_parent"
         android:background="@color/md_status_good_border" />
 
@@ -18,7 +18,7 @@
         android:layout_height="wrap_content"
         android:layout_weight="1"
         android:orientation="vertical"
-        android:padding="@dimen/space_6">
+        android:padding="12dp">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -27,13 +27,13 @@
             android:gravity="center_vertical">
 
             <FrameLayout
-                android:layout_width="44dp"
-                android:layout_height="44dp"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
                 android:background="@drawable/bg_icon_tile">
 
                 <ImageView
-                    android:layout_width="24dp"
-                    android:layout_height="24dp"
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
                     android:layout_gravity="center"
                     android:importantForAccessibility="no"
                     android:src="@drawable/ic_ph_user"
@@ -88,7 +88,7 @@
                 android:id="@+id/tvRent"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:textAppearance="@style/TextAppearance.Maduka.H2" />
+                android:textAppearance="@style/TextAppearance.Maduka.Amount" />
 
             <TextView
                 android:layout_width="wrap_content"

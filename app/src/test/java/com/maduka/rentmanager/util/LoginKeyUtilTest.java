@@ -11,8 +11,9 @@ public class LoginKeyUtilTest {
     }
 
     @Test
-    public void sanitize_stripsNonDigitsFromPhoneNumbers() {
-        assertEquals("0713220441", LoginKeyUtil.sanitize("0713 220 441"));
+    public void sanitize_normalizesTzMobilesToCountryCode() {
+        assertEquals("255713220441", LoginKeyUtil.sanitize("0713 220 441"));
+        assertEquals("255712345678", LoginKeyUtil.sanitize("712 345 678"));
     }
 
     @Test
